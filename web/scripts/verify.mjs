@@ -1,0 +1,12 @@
+import {readFileSync,existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const required=['index.html','src/main.mjs','src/style.css','src/rules.mjs','src/flow.mjs','src/firebase-ai.mjs','src/inference-proof.mjs','.env.example','.gitignore','README.md','LICENSE','docs/EVIDENCE.md','docs/GATE2.md'];
+for (const file of required) assert.ok(existsSync(file),`missing ${file}`);
+const code=readFileSync('src/firebase-ai.mjs','utf8');
+const ui=readFileSync('src/main.mjs','utf8');
+for(const text of ['InferenceMode.ONLY_ON_DEVICE','InferenceMode.ONLY_IN_CLOUD','initializeDeviceModel',"requireInferenceSource(result.response.inferenceSource, 'ON_DEVICE')","requireInferenceSource(result.response.inferenceSource, 'IN_CLOUD')",'ReCaptchaEnterpriseProvider'])assert.ok(code.includes(text),`Missing required AI control: ${text}`);
+assert.ok(!code.includes('ReCaptchaV3Provider'));
+assert.ok(ui.includes('isCurrentRequest'));
+assert.ok(ui.includes('demo-a2'));
+assert.ok(ui.includes('makeChecklistText'));
+console.log(`PACKAGE PASS ${required.length} required files; hybrid inference and stale response guards present`);

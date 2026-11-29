@@ -1,0 +1,19 @@
+# Root monorepo ignore rules
+**/node_modules/
+**/dist/
+**/.gradle/
+**/.idea/
+**/build/
+**/.firebase/
+**/local.properties
+**/.env
+**/.env.local
+**/.env.*.local
+**/google-services.json
+**/*.jks
+**/*.keystore
+**/*.apk
+**/*.aab
+**/*.log
+.DS_Store
+Thumbs.db

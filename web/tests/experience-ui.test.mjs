@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const ui = readFileSync('src/main.mjs','utf8');
+const css = readFileSync('src/style.css','utf8');
+test('hero actions lead to visible AI and manual choices',()=>{assert.match(ui,/id="start-ai"/);assert.match(ui,/id="start-check"/);assert.match(ui,/id="manual-choices"/);assert.match(ui,/scrollIntoView/);});
+test('on-device AI remains directly visible without a disclosure',()=>{assert.match(ui,/<section class="panel ai-direct"/);assert.match(ui,/id="local"/);assert.doesNotMatch(ui,/<details class="assist-expander"/);});
+test('A\/B\/A remains an interactive demonstration',()=>{assert.match(ui,/id="show-demo"/);for(const id of ['demo-a','demo-b','demo-a2'])assert.ok(ui.includes(id));});
+test('cloud AI requires consent and remains optional',()=>{assert.match(ui,/<details class="cloud-expander"/);assert.match(ui,/id="consent"/);assert.match(ui,/explainInCloud/);});
+test('copy and official source and disclaimer are preserved',()=>{assert.match(ui,/id="copy"/);assert.match(ui,/Check source/);assert.match(ui,/No approval guarantee|No approval guarantee|No approval guarantee|Not an official service or guarantee of acceptance/i);});
+test('mobile has visible checklist entry and accessible focus',()=>{assert.match(css,/\.mobile-summary/);assert.match(css,/:focus-visible/);assert.match(css,/@media\(max-width:720px\)/);});
+test('stale inference guard and human confirmation remain intact',()=>{assert.match(ui,/isCurrentRequest/);assert.match(ui,/id="apply"/);assert.match(ui,/validateSuggestion/);});
