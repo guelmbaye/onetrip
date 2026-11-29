@@ -1,14 +1,28 @@
 # OneTrip — Go prepared. Come back happy.
 
-**A hybrid-AI passport paperwork checklist for Web (Chrome) and native Android.**
+**One missing document should not mean another wasted trip.**  
+A human-centered passport paperwork checklist combining **Firebase AI Logic**, **verified Chrome on-device AI** and **native Android cloud fallback**.
 
-**[Live Web Demo](https://onetrip-f93af.web.app/)** · **[Hackathon](https://firebasehybridaihackathon.devpost.com/)** · **[Official Moroccan source](https://www.passeport.ma/Home/PiecesAuMaroc?typePasseport=bio)**
+**[Try the live Web app](https://onetrip-f93af.web.app/)** · **[Watch the Web + Android demo (2:42)](https://youtu.be/uGlN2V3sSHw)** · **[Judge testing guide](docs/JUDGE_TESTING_EN.md)** · **[Official requirements](https://www.passeport.ma/Home/PiecesAuMaroc?typePasseport=bio)**
 
-## The problem
+![OneTrip Web overview](evidence/gallery/01_Web_Overview.png)
+
+*OneTrip is an independent prototype for adult Moroccan biometric passport applications submitted in Morocco. It is not a government service and does not guarantee approval.*
+
+## Why OneTrip exists
 
 A routine visit to a passport counter can turn into a wasted journey when a single circumstance changes the required paperwork. In our narrowly scoped example, a Moroccan adult renewing a biometric passport may need different documentation depending on whether their previous passport is available or was lost or stolen. OneTrip highlights this before they leave.
 
 This is a **prototype**, not a Moroccan government service. It does not verify identities, confirm document authenticity or guarantee approval. The checklist is limited to adult biometric passport applications submitted in Morocco; source requirements were reviewed on **2026-11-25** and may change.
+
+## Explore it in 60 seconds
+
+1. Open the **[live Web demo](https://onetrip-f93af.web.app/)**, choose **Renewal → With me**, and inspect the ordinary checklist.
+2. Switch to **Lost**: the **loss/theft declaration** appears as a missing requirement. Switch back to **With me**: it disappears (**A → B → A**).
+3. On supported **Chrome Desktop**, type “I lost my previous passport. I need to renew it.” Click **Analyze privately with AI** and inspect the `ON_DEVICE` result. Confirm explicitly to apply the suggestion.
+4. With consent, try the optional `IN_CLOUD` explanation. The native Android app uses `PREFER_ON_DEVICE` and demonstrated `IN_CLOUD` fallback on a Galaxy A07.
+
+The **[2 min 42 s video demo](https://youtu.be/uGlN2V3sSHw)** shows both platforms and the actual inference sources. No account is required for the hosted Web demo; on-device model availability depends on the browser/device configuration.
 
 ## What you can do
 
@@ -19,7 +33,7 @@ This is a **prototype**, not a Moroccan government service. It does not verify i
 - Request an optional explanation in the cloud after a separate consent step.
 - Use the manual, deterministic checklist even when AI is not available.
 
-## Actual Firebase Hybrid AI behavior
+## Verified Firebase Hybrid AI behavior
 
 | Platform / flow | Inference mode | Observed inference source | Important distinction |
 |---|---|---|---|
@@ -34,8 +48,8 @@ This is a **prototype**, not a Moroccan government service. It does not verify i
 
 - `web/` — JavaScript + Vite + Firebase AI Logic Web client, tests and Firebase Hosting configuration.
 - `android/` — Kotlin + Jetpack Compose + Firebase AI Logic Android client, rules parity tests.
-- `docs/` — judge reproducibility instructions, evidence and submission text.
-- `evidence/` — selected real-device screenshots (no private identity documents).
+- `docs/` — judge reproducibility instructions and evidence matrix.
+- `evidence/` — selected real-device screenshots and a curated gallery (no private identity documents).
 
 ## Run — Web / Chrome Desktop
 
